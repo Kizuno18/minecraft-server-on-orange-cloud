@@ -42,9 +42,11 @@ export const writeBytes = (socket: Socket, bytes: Uint8Array) =>
   Effect.tryPromise({
     try: () => {
       const writer = socket.writable.getWriter();
-      return writer.write(bytes).finally(() => {
-        writer.releaseLock();
-      });
+      return Promise.resolve()
+        .then(() => writer.write(bytes))
+        .finally(() => {
+          writer.releaseLock();
+        });
     },
     catch: (cause) => new SocketFailure({ cause, message: `Writing to socket: ${String(cause)}` }),
   });
