@@ -141,7 +141,10 @@ export const readPacket = (
     return Effect.succeed(packet);
   }
   return readChunk(reader).pipe(
-    Effect.flatMap((chunk) => readPacket(reader, concat([received, chunk]))),
+    Effect.flatMap((chunk) =>
+      chunk.length === 0
+        ? Effect.fail(new ProtocolFailure({ message: "The player sent an empty chunk." }))
+        : readPacket(reader, concat([received, chunk]))),
   );
 };
 
