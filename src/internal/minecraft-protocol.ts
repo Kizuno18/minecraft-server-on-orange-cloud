@@ -93,7 +93,7 @@ const nextStateOf = (packet: { readonly bytes: Uint8Array }) => {
   const id = readVarint(body, 0);
   const protocol = id === undefined ? undefined : readVarint(body, id.end);
   const host = protocol === undefined ? undefined : readVarint(body, protocol.end);
-  const isHandshake = id?.value === HANDSHAKE_PACKET && host !== undefined;
+  const isHandshake = id?.value === HANDSHAKE_PACKET && host !== undefined && host.value >= 0;
   return isHandshake ? readVarint(body, host.end + host.value + PORT_BYTES)?.value : undefined;
 };
 
